@@ -7,7 +7,7 @@
 #include<string>
 #include<sstream>
 
-MoveProductHandler::MoveProductHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+MoveProductHandler::MoveProductHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -30,7 +30,7 @@ bool MoveProductHandler::handle(const std::string& input){
     if(!(iss >> productId >> to >>  warehouseId) || to != "to"){
         throw std::invalid_argument("Wrong command arguments format"); 
     }
-    auto cmd = std::make_shared<MoveProductCommand>(facade_, productId, warehouseId);
-    facade_->executeCommand(cmd);
+    auto cmd = std::make_shared<MoveProductCommand>(getFacade(), productId, warehouseId);
+    getFacade()->executeCommand(cmd);
     return true;
 }

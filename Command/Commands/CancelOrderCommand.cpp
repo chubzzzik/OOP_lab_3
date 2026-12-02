@@ -8,5 +8,5 @@ CancelOrderCommand::CancelOrderCommand(std::shared_ptr<ShopFacade> facade, int o
 }
 
 void CancelOrderCommand::execute(){
-    facade_->cancelOrder(orderId_);
+    getFacade()->cancelOrder(orderId_);
 }

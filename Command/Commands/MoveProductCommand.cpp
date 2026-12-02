@@ -8,5 +8,5 @@ MoveProductCommand::MoveProductCommand(std::shared_ptr<ShopFacade> facade, int p
     int targetWarehouseId):Command(facade), productId_(productId), targetWarehouseId_(targetWarehouseId){}
 
 void MoveProductCommand::execute(){
-    facade_->moveProduct(productId_, targetWarehouseId_);
+    getFacade()->moveProduct(productId_, targetWarehouseId_);
 }

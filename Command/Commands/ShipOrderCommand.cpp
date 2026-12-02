@@ -8,5 +8,5 @@ ShipOrderCommand::ShipOrderCommand(std::shared_ptr<ShopFacade> facade, int order
 }
 
 void ShipOrderCommand::execute(){
-    facade_->shipOrder(orderId_);
+    getFacade()->shipOrder(orderId_);
 }

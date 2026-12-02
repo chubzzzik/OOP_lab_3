@@ -12,5 +12,5 @@ CreateOrderCommand::CreateOrderCommand(std::shared_ptr<ShopFacade> facade, const
 }
 
 void CreateOrderCommand::execute(){
-    facade_->createOrder(customer_, items_, deliveryType_, region_);
+    getFacade()->createOrder(customer_, items_, deliveryType_, region_);
 }

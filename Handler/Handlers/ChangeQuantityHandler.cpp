@@ -7,7 +7,7 @@
 #include<string>
 #include<sstream>
 
-ChangeQuantityHandler::ChangeQuantityHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+ChangeQuantityHandler::ChangeQuantityHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -29,7 +29,7 @@ bool ChangeQuantityHandler::handle(const std::string& input){
     if(!(iss >> id >> delta)){
         throw std::invalid_argument("Wrong command arguments format"); 
     }
-    auto cmd = std::make_shared<ChangeQuantityCommand>(facade_, id, delta);
-    facade_->executeCommand(cmd);
+    auto cmd = std::make_shared<ChangeQuantityCommand>(getFacade(), id, delta);
+    getFacade()->executeCommand(cmd);
     return true;
 }

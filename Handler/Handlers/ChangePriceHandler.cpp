@@ -7,7 +7,7 @@
 #include<string>
 #include<sstream>
 
-ChangePriceHandler::ChangePriceHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+ChangePriceHandler::ChangePriceHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -29,7 +29,7 @@ bool ChangePriceHandler::handle(const std::string& input){
     if(!(iss >> id >> price)){
         throw std::invalid_argument("Wrong command arguments format"); 
     }
-    auto cmd = std::make_shared<ChangePriceCommand>(facade_, id, price);
-    facade_->executeCommand(cmd);
+    auto cmd = std::make_shared<ChangePriceCommand>(getFacade(), id, price);
+    getFacade()->executeCommand(cmd);
     return true;
 }

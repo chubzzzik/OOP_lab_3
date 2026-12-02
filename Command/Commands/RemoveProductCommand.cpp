@@ -8,5 +8,5 @@ RemoveProductCommand::RemoveProductCommand(std::shared_ptr<ShopFacade> facade, i
 }
 
 void RemoveProductCommand::execute(){
-    facade_->removeProduct(productId_);
+    getFacade()->removeProduct(productId_);
 }

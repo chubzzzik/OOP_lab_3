@@ -8,9 +8,6 @@
 class ShopFacade;
 
 class ShipOrderHandler:public Handler {
-    private:
-    std::shared_ptr<ShopFacade> facade_;
-
     public:
     ShipOrderHandler(std::shared_ptr<ShopFacade> facade);
     bool handle(const std::string& input) override;

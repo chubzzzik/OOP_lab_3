@@ -7,7 +7,7 @@
 #include<string>
 #include<sstream>
 
-ShowOrdersHandler::ShowOrdersHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+ShowOrdersHandler::ShowOrdersHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -24,7 +24,7 @@ bool ShowOrdersHandler::handle(const std::string& input){
         }
         return false;
     }
-    auto cmd = std::make_shared<ShowOrdersCommand>(facade_);
-    facade_->executeCommand(cmd);
+    auto cmd = std::make_shared<ShowOrdersCommand>(getFacade());
+    getFacade()->executeCommand(cmd);
     return true;
 }

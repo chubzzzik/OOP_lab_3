@@ -8,5 +8,5 @@ ShowStatisticsCommand::ShowStatisticsCommand(std::shared_ptr<ShopFacade> facade)
 }
 
 void ShowStatisticsCommand::execute(){
-    facade_->getStatistics();
+    getFacade()->getStatistics();
 }

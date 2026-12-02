@@ -14,29 +14,44 @@ Order::Order(const std::string& customer, const OrderStatus& status, const std::
     nextId_ += 1;
 }
 
-void Order::addItem(const std::shared_ptr<Product>& item){
+void Order::addItem(const std::shared_ptr<Product>& item, int quantity){
     if(item == nullptr){
         throw std::invalid_argument("Order::addItem: item is null");
     }
-    items_.push_back(item);
-    totalPrice_ += item->getPrice().getValue();
+    if(quantity <= 0){
+        throw std::invalid_argument("Order::addItem: quatity must be positive");
+    }
+
+    auto it = std::find(items_.begin(), items_.end(), item);
+    if(it != items_.end()){
+        std::size_t index = static_cast<std::size_t>(std::distance(items_.begin(), it));
+        itemQuantities_[index] += quantity;
+    }
+    else{
+        items_.push_back(item);
+        itemQuantities_.push_back(quantity);
+    }
+    
+    totalPrice_ += (item->getPrice().getValue())*quantity;
 }
 
 void Order::removeItem(const std::shared_ptr<Product>& item){
     auto it = std::find(items_.begin(),items_.end(), item);
+    std::size_t index = static_cast<std::size_t>(std::distance(items_.begin(), it));
     if(it == items_.end()){
         throw std::invalid_argument("Order::removeItem: item not found in order");
     }
     else{
-        totalPrice_ -= item->getPrice().getValue();
+        totalPrice_ -= (item->getPrice().getValue())*itemQuantities_[index];
         items_.erase(it);
+        itemQuantities_.erase(itemQuantities_.begin() + index);
     }
 }
 
 double Order::getTotalWeight() const{
     double total = 0;
-    for(auto t : items_){
-        total += t->getWeight().getValue();
+    for(std::size_t idx = 0; idx < items_.size(); idx += 1){
+        total += (items_[idx]->getWeight().getValue())*itemQuantities_[idx];
     }
     return total;
 }
@@ -115,6 +130,19 @@ OrderStatus Order::getStatus() const{
 
 const std::shared_ptr<Delivery>& Order::getDelivery() const{
     return deliveryType_;
+}
+
+int Order::getItemQuantity(const std::shared_ptr<Product>& item) const{
+    if(item == nullptr){
+        throw std::invalid_argument("Order::getItemQuantity: item is null");
+    }
+    auto it = std::find(items_.begin(), items_.end(), item);
+    if(it == items_.end()){
+        throw std::logic_error("This item is not in order");
+    }
+
+    std::size_t index = static_cast<std::size_t>(std::distance(items_.begin(), it));
+    return itemQuantities_[index];
 }
 
 Order& operator+(Order& order, const Discount& discount){

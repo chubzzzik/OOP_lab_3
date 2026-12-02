@@ -8,7 +8,7 @@
 #include<string>
 #include<sstream>
 
-AddProductHandler::AddProductHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+AddProductHandler::AddProductHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -36,8 +36,8 @@ bool AddProductHandler::handle(const std::string& input){
     }
 
     auto cmd = std::make_shared<AddProductCommand>(
-        facade_, type, name, price, weight, quantity
+        getFacade(), type, name, price, weight, quantity
     );
-    facade_->executeCommand(cmd);
+    getFacade()->executeCommand(cmd);
     return true;
 }

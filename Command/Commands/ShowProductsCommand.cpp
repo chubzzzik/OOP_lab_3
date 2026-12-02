@@ -8,5 +8,5 @@ ShowProductsCommand::ShowProductsCommand(std::shared_ptr<ShopFacade> facade):
 }
 
 void ShowProductsCommand::execute(){
-    facade_->listProducts();
+    getFacade()->listProducts();
 }

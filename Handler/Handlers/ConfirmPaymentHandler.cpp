@@ -7,7 +7,7 @@
 #include<string>
 #include<sstream>
 
-ConfirmPaymentHandler::ConfirmPaymentHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+ConfirmPaymentHandler::ConfirmPaymentHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -28,7 +28,7 @@ bool ConfirmPaymentHandler::handle(const std::string& input){
     if(!(iss >> id)){
         throw std::invalid_argument("Wrong command arguments format"); 
     }
-    auto cmd = std::make_shared<ConfirmPaymentCommand>(facade_, id);
-    facade_->executeCommand(cmd);
+    auto cmd = std::make_shared<ConfirmPaymentCommand>(getFacade(), id);
+    getFacade()->executeCommand(cmd);
     return true;
 }

@@ -29,23 +29,36 @@ int ShopMediator::createOrder(const std::string& customer,
         const std::vector<std::shared_ptr<Product>>& items,
         const std::shared_ptr<Delivery>& deliveryType, const std::string& region){
             std::vector<std::shared_ptr<Product>> orderList;
-            for(auto t : items){
-                if(t == nullptr){
-                    throw std::invalid_argument("This product does not exist");
+            int orderId = 0;
+            try{
+                for(auto t : items){
+                    if(t == nullptr){
+                        throw std::invalid_argument("This product does not exist");
+                    }
+                    int currId = t->getId();
+                    warehouse_->changeQuantity(currId, -1);
+                    orderList.push_back(warehouse_->findById(currId));
+                    
                 }
-                int currId = t->getId();
-                orderList.push_back(warehouse_->findById(currId));
-                warehouse_->changeQuantity(currId, -1);
+
+                orderId = orderManager_->createOrder(customer, region);
+                auto order = orderManager_->findById(orderId);
+                for(auto t : orderList){
+                    order->addItem(t);
+                }
+
+                deliveryService_->scheduleDelivery(*order, deliveryType);
             }
-
-            int orderId = orderManager_->createOrder(customer, region);
-            auto order = orderManager_->findById(orderId);
-            for(auto t : orderList){
-                order->addItem(t);
+            catch(...){
+                for(auto t : orderList){
+                    int currId = t->getId();
+                    warehouse_->changeQuantity(currId, 1);
+                }
+                if(orderId != 0){
+                    orderManager_->cancelOrder(orderId);
+                }
+                throw;
             }
-
-            deliveryService_->scheduleDelivery(*order, deliveryType);
-
             return orderId;
         }
 
@@ -68,10 +81,17 @@ void ShopMediator::cancelOrder(int id){
     auto order = orderManager_->findById(id);
     if(order->getStatus() == OrderStatus::Pending || order->getStatus() == OrderStatus::Paid){
         for(auto t : order->getItems()){
-            warehouse_->changeQuantity(t->getId(), 1);
+            if(warehouse_->findById(t->getId()) == nullptr){
+                throw std::logic_error("Products is not in warehouse");
+            }
         }
+
         if(order->getStatus() == OrderStatus::Paid){
             paymentSystem_->refund(*order);
+        }
+
+        for(auto t : order->getItems()){
+            warehouse_->changeQuantity(t->getId(), order->getItemQuantity(t));
         }
         orderManager_->cancelOrder(id);
     }

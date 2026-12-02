@@ -24,14 +24,18 @@ class Order:public Observable{
     bool isDeliveryFree_;
     std::string region_;
     int totalPrice_;
+    std::vector<int> itemQuantities_;
 
+    void setStatus(const OrderStatus& newStatus);
+
+    friend class OrderManager;
+    
     public:
     Order(const std::string& customer, const OrderStatus& status, const std::string& reg);
-    void addItem(const std::shared_ptr<Product>& item);
+    void addItem(const std::shared_ptr<Product>& item, int quantity = 1);
     void removeItem(const std::shared_ptr<Product>& item);
     double getTotalWeight() const;
     int getTotalPrice() const;
-    void setStatus(const OrderStatus& newStatus);
     const std::vector<std::shared_ptr<Product>>& getItems()const;
     void applyDiscount(const std::shared_ptr<Discount>& discount);
     void setDelivery(const std::shared_ptr<Delivery>& newDelivery);
@@ -43,6 +47,7 @@ class Order:public Observable{
     const std::string& getCustomer() const;
     OrderStatus getStatus() const;
     const std::shared_ptr<Delivery>& getDelivery() const;
+    int getItemQuantity(const std::shared_ptr<Product>& item) const;
 
     Order(const Order&) = delete;
     Order& operator=(const Order&) = delete;

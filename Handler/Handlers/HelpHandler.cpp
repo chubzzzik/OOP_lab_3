@@ -23,7 +23,7 @@ bool HelpHandler::handle(const std::string& input){
         << "remove product <id>\n"
         << "move product <id> to <warehouseId>\n"
         << "show products\n"
-        << "create order \"<customer>\" <productIds> <deliveryType>\n"
+        << "create order \"<customer>\" <productIds> <deliveryType> <region>\n"
         << "cancel order <id>\n"
         << "confirm payment <id>\n"
         << "ship order <id>\n"

@@ -8,5 +8,5 @@ ChangeQuantityCommand::ChangeQuantityCommand(std::shared_ptr<ShopFacade> facade,
 }
 
 void ChangeQuantityCommand::execute(){
-    facade_->changeQuantity(productId_, amount_);
+    getFacade()->changeQuantity(productId_, amount_);
 }

@@ -87,7 +87,7 @@ int main(){
     });
 
     runScenario(shopFacade, "Сценарий 2: создание заказа с доставкой и оплатой", {
-        "create order \"Иван\" 1,2 courier",
+        "create order \"Иван\" 1,2 courier RU",
         "confirm payment 1",
         "show orders"
     });
@@ -99,7 +99,7 @@ int main(){
     });
 
     runScenario(shopFacade, "Сценарий 4: отмена и отправка заказа", {
-        "create order \"Пётр\" 2 pickup",
+        "create order \"Пётр\" 2 pickup RU",
         "cancel order 2",
         "ship order 1",
         "show statistics"
@@ -107,7 +107,7 @@ int main(){
 
     runScenario(shopFacade, "Сценарий 5: координация через посредника", {
         "add product Tablet \"iPad\" 80000 0.5 2",
-        "create order \"Анна\" 3 post",
+        "create order \"Анна\" 3 post RU",
         "show products",
         "show statistics"
     });

@@ -13,7 +13,7 @@
 #include<sstream>
 #include<vector>
 
-CreateOrderHandler::CreateOrderHandler(std::shared_ptr<ShopFacade> facade):facade_(facade){
+CreateOrderHandler::CreateOrderHandler(std::shared_ptr<ShopFacade> facade):Handler(facade){
     if(facade == nullptr){
         throw std::invalid_argument("This Facade does not exist");
     }
@@ -34,7 +34,8 @@ bool CreateOrderHandler::handle(const std::string& input){
     std::string customer;
     std::string productIdsInput;
     std::string deliveryType;
-    if(!(iss >> std::quoted(customer) >> productIdsInput >> deliveryType)){
+    std::string region;
+    if(!(iss >> std::quoted(customer) >> productIdsInput >> deliveryType >> region)){
         throw std::invalid_argument("Wrong command arguments format");
     }
 
@@ -63,7 +64,7 @@ bool CreateOrderHandler::handle(const std::string& input){
 
     std::vector<std::shared_ptr<Product>> items;
     for(int id : productIds){
-        items.push_back(facade_->getProductById(id));
+        items.push_back(getFacade()->getProductById(id));
     }
 
     std::shared_ptr<Delivery> delivery;
@@ -80,11 +81,10 @@ bool CreateOrderHandler::handle(const std::string& input){
         throw std::invalid_argument("Unknown delivery type");
     }
 
-    const std::string region = "RU";
     auto deliveryProxy = std::make_shared<DeliveryProxy>(delivery, region);
     auto cmd = std::make_shared<CreateOrderCommand>(
-        facade_, customer, items, deliveryProxy, region
+        getFacade(), customer, items, deliveryProxy, region
     );
-    facade_->executeCommand(cmd);
+    getFacade()->executeCommand(cmd);
     return true;
 }

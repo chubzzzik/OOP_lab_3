@@ -8,5 +8,5 @@ ChangePriceCommand::ChangePriceCommand(std::shared_ptr<ShopFacade> facade, int p
 }
 
 void ChangePriceCommand::execute(){
-    facade_->changePrice(productId_, newPrice_);
+    getFacade()->changePrice(productId_, newPrice_);
 }

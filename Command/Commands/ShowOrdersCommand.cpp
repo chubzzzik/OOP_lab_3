@@ -8,5 +8,5 @@ ShowOrdersCommand::ShowOrdersCommand(std::shared_ptr<ShopFacade> facade):
 }
 
 void ShowOrdersCommand::execute(){
-    facade_->listOrders();
+    getFacade()->listOrders();
 }

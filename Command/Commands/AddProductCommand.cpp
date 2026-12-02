@@ -9,5 +9,5 @@ AddProductCommand::AddProductCommand(std::shared_ptr<ShopFacade> facade, const s
         Command(facade), type_(type), name_(name), price_(price), weight_(weight), quantity_(quantity){}
 
 void AddProductCommand::execute(){
-    facade_->addProduct(type_, name_, price_, weight_, quantity_);
+    getFacade()->addProduct(type_, name_, price_, weight_, quantity_);
 }

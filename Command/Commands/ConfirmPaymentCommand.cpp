@@ -8,5 +8,5 @@ ConfirmPaymentCommand::ConfirmPaymentCommand(std::shared_ptr<ShopFacade> facade,
 }
 
 void ConfirmPaymentCommand::execute(){
-    facade_->confirmPayment(orderId_);
+    getFacade()->confirmPayment(orderId_);
 }
